@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: event-qr-demo
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "22.14.0"
+      - key: ADMIN_PIN
+        generateValue: true
+      - key: STAFF_PIN
+        generateValue: true
+      - key: EVENT_NAME
+        value: Annual Gala 2026
