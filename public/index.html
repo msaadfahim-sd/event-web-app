@@ -3,90 +3,183 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Event Registration & Check-in</title>
+<title>Horizon Summit Dubai 2027 · Registration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <style>
-  :root { --bg:#f5f6fa; --card:#fff; --ink:#1d2433; --mute:#6b7385; --line:#e4e7ee; --brand:#4f46e5; --ok:#16a34a; --bad:#dc2626; --warn:#d97706; }
+  :root {
+    --bg:#f6f3ee; --card:#ffffff; --ink:#141a2e; --mute:#6b7086; --line:#e8e3da;
+    --navy:#0b1226; --navy2:#17224a; --gold:#c9a24a; --gold2:#e9cf8b;
+    --brand:#0b1226; --ok:#12805c; --bad:#c0392b; --warn:#b7791f;
+    --shadow:0 1px 2px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.06);
+    --r:18px;
+  }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); }
-  header { background:var(--card); border-bottom:1px solid var(--line); padding:14px 24px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:5; }
-  header h1 { font-size:18px; margin:0; }
-  .toggle { display:flex; background:#eef0f6; border-radius:999px; padding:4px; }
-  .toggle button { border:0; background:transparent; padding:8px 18px; border-radius:999px; font-weight:600; cursor:pointer; color:var(--mute); }
-  .toggle button.on { background:var(--brand); color:#fff; }
-  main { max-width:1100px; margin:24px auto; padding:0 16px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px; }
-  .hero { text-align:center; margin-bottom:20px; }
-  .hero h2 { margin:0 0 6px; font-size:28px; }
-  .hero p { margin:0; color:var(--mute); }
-  form.reg { max-width:560px; margin:auto; display:grid; gap:14px; }
-  label { font-size:13px; font-weight:600; display:block; margin-bottom:5px; }
-  input[type=text],input[type=email],input[type=tel],input[type=password] { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:9px; font-size:15px; }
-  input.invalid { border-color:var(--bad); background:#fff5f5; }
-  .err { color:var(--bad); font-size:12px; min-height:14px; margin-top:3px; }
-  .btn { border:0; background:var(--brand); color:#fff; padding:11px 18px; border-radius:9px; font-weight:600; cursor:pointer; font-size:14px; }
-  .btn.sm { padding:6px 11px; font-size:12px; }
-  .btn.ok { background:var(--ok); } .btn.bad { background:var(--bad); } .btn.ghost { background:#eef0f6; color:var(--ink); }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased; }
+  .serif { font-family:'Playfair Display',Georgia,serif; }
+
+  /* ---------- Header ---------- */
+  header { background:rgba(11,18,38,.92); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); padding:12px 28px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:10; border-bottom:1px solid rgba(201,162,74,.25); }
+  .brand { display:flex; align-items:center; gap:12px; color:#fff; text-decoration:none; }
+  .logo { width:38px; height:38px; border-radius:11px; background:linear-gradient(135deg,var(--gold2),var(--gold)); display:grid; place-items:center; color:var(--navy); font-weight:800; font-family:'Playfair Display',serif; font-size:20px; }
+  .brand b { display:block; font-size:15px; letter-spacing:.02em; }
+  .brand small { color:var(--gold2); font-size:11px; letter-spacing:.14em; text-transform:uppercase; }
+  .toggle { display:flex; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.12); border-radius:999px; padding:4px; }
+  .toggle button { border:0; background:transparent; padding:8px 20px; border-radius:999px; font-weight:600; cursor:pointer; color:rgba(255,255,255,.7); font-size:13px; font-family:inherit; transition:.2s; }
+  .toggle button:hover { color:#fff; }
+  .toggle button.on { background:linear-gradient(135deg,var(--gold2),var(--gold)); color:var(--navy); box-shadow:0 4px 14px rgba(201,162,74,.35); }
+
+  main { max-width:1140px; margin:28px auto 60px; padding:0 20px; }
+  #userView { margin-top:-28px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:26px; box-shadow:var(--shadow); }
+
+  /* ---------- Hero ---------- */
+  .hero { position:relative; overflow:hidden; color:#fff; border-radius:0 0 28px 28px; margin:0 -20px; padding:70px 40px 120px;
+    background:radial-gradient(1200px 500px at 80% -10%, rgba(233,207,139,.25), transparent 60%), radial-gradient(700px 400px at 0% 100%, rgba(80,110,220,.25), transparent 60%), linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%); }
+  .hero .skyline { position:absolute; left:0; right:0; bottom:0; width:100%; height:150px; opacity:.9; }
+  .hero-inner { position:relative; max-width:760px; }
+  .eyebrow { display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:999px; background:rgba(233,207,139,.12); border:1px solid rgba(233,207,139,.35); color:var(--gold2); font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; }
+  .hero h2 { font-family:'Playfair Display',serif; font-size:56px; line-height:1.05; margin:18px 0 14px; font-weight:700; }
+  .hero h2 em { font-style:normal; background:linear-gradient(90deg,var(--gold2),var(--gold)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero p.lead { font-size:18px; line-height:1.6; color:rgba(255,255,255,.78); margin:0 0 26px; max-width:620px; }
+  .facts { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:28px; }
+  .fact { display:flex; align-items:center; gap:8px; padding:9px 14px; border-radius:12px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); font-size:14px; }
+  .cta { display:inline-flex; align-items:center; gap:8px; padding:14px 26px; border-radius:12px; background:linear-gradient(135deg,var(--gold2),var(--gold)); color:var(--navy); font-weight:700; text-decoration:none; box-shadow:0 10px 30px rgba(201,162,74,.35); transition:.2s; }
+  .cta:hover { transform:translateY(-2px); }
+  .countdown { display:flex; gap:10px; margin-top:30px; }
+  .countdown div { min-width:74px; text-align:center; padding:12px 8px; border-radius:14px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); }
+  .countdown b { display:block; font-size:26px; font-family:'Playfair Display',serif; }
+  .countdown span { font-size:11px; color:rgba(255,255,255,.6); text-transform:uppercase; letter-spacing:.1em; }
+
+  /* ---------- Info sections ---------- */
+  .highlights { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:-60px 0 28px; position:relative; z-index:2; }
+  .hl { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; box-shadow:var(--shadow); }
+  .hl .ic { width:40px; height:40px; border-radius:11px; display:grid; place-items:center; background:#fbf4e3; font-size:20px; margin-bottom:10px; }
+  .hl b { display:block; font-size:22px; font-family:'Playfair Display',serif; }
+  .hl span { color:var(--mute); font-size:13px; }
+  .section-title { font-family:'Playfair Display',serif; font-size:30px; margin:0 0 6px; }
+  .section-sub { color:var(--mute); margin:0 0 20px; }
+  .layout { display:grid; grid-template-columns:1.05fr .95fr; gap:24px; align-items:start; }
+  .stack { display:grid; gap:24px; }
+  .agenda { list-style:none; margin:0; padding:0; }
+  .agenda li { display:grid; grid-template-columns:92px 1fr; gap:14px; padding:14px 0; border-bottom:1px dashed var(--line); }
+  .agenda li:last-child { border-bottom:0; }
+  .agenda time { font-weight:700; color:var(--gold); font-size:13px; padding-top:2px; }
+  .agenda b { display:block; } .agenda span { color:var(--mute); font-size:14px; }
+  .rules { counter-reset:r; list-style:none; margin:0; padding:0; display:grid; gap:12px; }
+  .rules li { counter-increment:r; display:grid; grid-template-columns:30px 1fr; gap:12px; font-size:14px; line-height:1.55; color:#3a4057; }
+  .rules li::before { content:counter(r); width:28px; height:28px; border-radius:50%; background:var(--navy); color:var(--gold2); display:grid; place-items:center; font-weight:700; font-size:12px; }
+  .rules li b { color:var(--ink); }
+  .reg-card { position:sticky; top:84px; border-top:4px solid var(--gold); }
+  .steps { display:flex; gap:8px; margin:0 0 20px; flex-wrap:wrap; }
+  .steps span { font-size:12px; padding:6px 10px; border-radius:999px; background:#f3efe6; color:#6b5a2f; font-weight:600; }
+  .venue { display:flex; gap:14px; align-items:center; padding:16px; border-radius:14px; background:#f8f6f1; border:1px solid var(--line); margin-top:16px; }
+  .venue .ic { font-size:26px; }
+  .muted-note { font-size:12px; color:var(--mute); text-align:center; margin-top:18px; }
+
+  /* ---------- Forms ---------- */
+  form.reg { display:grid; gap:14px; }
+  label { font-size:13px; font-weight:600; display:block; margin-bottom:6px; color:#2b3148; }
+  input[type=text],input[type=email],input[type=tel],input[type=password],select,.toolbar input { width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:11px; font-size:15px; font-family:inherit; background:#fcfbf9; transition:.15s; color:var(--ink); }
+  input:focus,select:focus { outline:none; border-color:var(--gold); background:#fff; box-shadow:0 0 0 4px rgba(201,162,74,.15); }
+  input.invalid { border-color:var(--bad); background:#fff7f6; }
+  .err { color:var(--bad); font-size:12px; min-height:14px; margin-top:4px; }
+  .check { display:flex; gap:10px; align-items:flex-start; font-weight:400; font-size:13px; color:var(--mute); line-height:1.5; }
+  .check input { margin-top:3px; accent-color:var(--navy); }
+  .btn { border:0; background:var(--navy); color:#fff; padding:12px 20px; border-radius:11px; font-weight:600; cursor:pointer; font-size:14px; font-family:inherit; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:6px; transition:.15s; }
+  .btn:hover { filter:brightness(1.15); }
+  .btn.gold { background:linear-gradient(135deg,var(--gold2),var(--gold)); color:var(--navy); }
+  .btn.sm { padding:7px 12px; font-size:12px; border-radius:9px; }
+  .btn.ok { background:var(--ok); } .btn.bad { background:var(--bad); } .btn.ghost { background:#f1ede5; color:var(--ink); }
   .btn:disabled { opacity:.5; cursor:default; }
-  .success { text-align:center; padding:40px 10px; }
-  .success .tick { font-size:52px; }
-  .tabs { display:flex; gap:6px; margin-bottom:16px; flex-wrap:wrap; }
-  .tabs button { border:1px solid var(--line); background:var(--card); padding:9px 16px; border-radius:9px; cursor:pointer; font-weight:600; }
-  .tabs button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
-  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-bottom:16px; }
-  .stat { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; }
-  .stat b { font-size:24px; display:block; } .stat span { color:var(--mute); font-size:12px; }
+  .success { text-align:center; padding:30px 6px; }
+  .success .tick { width:72px; height:72px; margin:0 auto 14px; border-radius:50%; display:grid; place-items:center; font-size:34px; background:#e8f6ef; color:var(--ok); }
+  .success h2 { font-family:'Playfair Display',serif; }
+
+  /* ---------- Admin / Staff ---------- */
+  .page-title { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; margin-bottom:18px; flex-wrap:wrap; }
+  .page-title h2 { font-family:'Playfair Display',serif; font-size:30px; margin:0; }
+  .page-title p { margin:4px 0 0; color:var(--mute); }
+  .tabs { display:flex; gap:6px; margin-bottom:16px; padding:5px; background:#ebe6dc; border-radius:14px; width:fit-content; max-width:100%; }
+  .tabs button { border:0; background:transparent; padding:9px 16px; border-radius:10px; cursor:pointer; font-weight:600; font-family:inherit; color:var(--mute); font-size:13px; }
+  .tabs button.on { background:#fff; color:var(--ink); box-shadow:var(--shadow); }
+  .stats { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; margin-bottom:18px; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; box-shadow:var(--shadow); position:relative; overflow:hidden; }
+  .stat::after { content:''; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--gold); }
+  .stat:nth-child(2)::after { background:var(--warn);} .stat:nth-child(3)::after { background:var(--ok);} .stat:nth-child(4)::after { background:var(--bad);} .stat:nth-child(5)::after,.stat:nth-child(6)::after { background:var(--navy2);}
+  .stat b { font-size:28px; display:block; font-family:'Playfair Display',serif; } .stat span { color:var(--mute); font-size:12px; }
   table { width:100%; border-collapse:collapse; font-size:14px; }
-  th,td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); vertical-align:middle; }
-  th { font-size:12px; color:var(--mute); text-transform:uppercase; letter-spacing:.04em; }
-  .pill { padding:3px 9px; border-radius:999px; font-size:12px; font-weight:600; }
-  .pill.pending { background:#fef3c7; color:var(--warn);} .pill.approved { background:#dcfce7; color:var(--ok);} .pill.rejected { background:#fee2e2; color:var(--bad);}
-  .toolbar { display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; }
-  .toolbar input, .toolbar select { padding:8px 10px; border:1px solid var(--line); border-radius:8px; }
+  th,td { text-align:left; padding:12px 10px; border-bottom:1px solid var(--line); vertical-align:middle; }
+  th { font-size:11px; color:var(--mute); text-transform:uppercase; letter-spacing:.08em; background:#faf8f4; }
+  tbody tr:hover { background:#fcfaf6; }
+  .pill { padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; text-transform:capitalize; }
+  .pill.pending { background:#fdf3dc; color:var(--warn);} .pill.approved { background:#e3f5ec; color:var(--ok);} .pill.rejected { background:#fbe6e3; color:var(--bad);}
+  .toolbar { display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
+  .toolbar input { width:auto; flex:1; min-width:180px; padding:10px 12px; font-size:14px; }
+  .toolbar select { width:auto; padding:10px 12px; font-size:14px; }
   .scan-wrap { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
-  @media (max-width:760px){ .scan-wrap{grid-template-columns:1fr;} }
-  .result { border-radius:12px; padding:20px; min-height:260px; }
-  .result.valid { background:#ecfdf5; border:2px solid var(--ok); }
-  .result.invalid { background:#fef2f2; border:2px solid var(--bad); }
-  .result.idle { background:#f8fafc; border:2px dashed var(--line); color:var(--mute); display:flex; align-items:center; justify-content:center; text-align:center; }
+  .reader { width:100%; min-height:280px; background:radial-gradient(circle at center,#1c2750,#0b1226); border-radius:16px; overflow:hidden; position:relative; }
+  .reader:empty::after { content:'📷  Camera off'; position:absolute; inset:0; display:grid; place-items:center; color:rgba(255,255,255,.5); font-size:14px; }
+  .result { border-radius:16px; padding:22px; min-height:280px; transition:.2s; }
+  .result.valid { background:linear-gradient(160deg,#e8f7ef,#f6fcf9); border:2px solid var(--ok); }
+  .result.invalid { background:linear-gradient(160deg,#fdeceb,#fff8f7); border:2px solid var(--bad); }
+  .result.idle { background:#faf8f4; border:2px dashed var(--line); color:var(--mute); display:flex; align-items:center; justify-content:center; text-align:center; }
   .result h3 { margin:0 0 8px; font-size:22px; }
-  .modal { position:fixed; inset:0; background:rgba(0,0,0,.45); display:none; align-items:center; justify-content:center; z-index:20; padding:16px; }
+  .modal { position:fixed; inset:0; background:rgba(11,18,38,.55); backdrop-filter:blur(4px); display:none; align-items:center; justify-content:center; z-index:20; padding:16px; }
   .modal.show { display:flex; }
   .modal .card { max-width:640px; width:100%; max-height:90vh; overflow:auto; }
   .muted { color:var(--mute); font-size:13px; }
-  .login { max-width:360px; margin:60px auto; }
-  .toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:var(--ink); color:#fff; padding:10px 18px; border-radius:9px; display:none; z-index:30; }
-  .reader { width:100%; min-height:260px; background:#111; border-radius:12px; overflow:hidden; }
+  .login { max-width:400px; margin:40px auto; text-align:center; }
+  .login .logo { margin:0 auto 14px; width:54px; height:54px; font-size:26px; border-radius:15px; }
+  .login h2 { font-family:'Playfair Display',serif; margin:0 0 6px; }
+  .login input { margin:14px 0 4px; text-align:center; letter-spacing:.2em; }
+  .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:var(--navy); color:#fff; padding:12px 20px; border-radius:12px; display:none; z-index:30; box-shadow:0 10px 30px rgba(0,0,0,.25); }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .reader video { border-radius:16px; }
   .scanbox { max-width:520px; margin:auto; }
   .who { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px; }
   .list { list-style:none; padding:0; margin:0; }
-  .list li { display:flex; justify-content:space-between; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); font-size:14px; }
+  .list li { display:flex; justify-content:space-between; gap:10px; padding:12px 0; border-bottom:1px solid var(--line); font-size:14px; }
+  footer { text-align:center; color:var(--mute); font-size:12px; padding:20px; }
+
+  @media (max-width:960px){
+    .layout { grid-template-columns:1fr; } .reg-card { position:static; }
+    .highlights { grid-template-columns:repeat(2,1fr); }
+    .stats { grid-template-columns:repeat(3,1fr); }
+  }
   @media (max-width:700px){
     header { flex-direction:column; gap:10px; padding:12px; }
-    header h1 { font-size:16px; }
-    .toggle { width:100%; } .toggle button { flex:1; padding:8px 6px; }
-    main { margin:12px auto; padding:0 10px; }
-    .card { padding:16px; border-radius:12px; }
-    .hero h2 { font-size:22px; }
-    .stats { grid-template-columns:repeat(2,1fr); gap:8px; }
-    .stat b { font-size:20px; }
-    .tabs { flex-wrap:nowrap; overflow-x:auto; }
-    .tabs button { white-space:nowrap; padding:8px 12px; }
-    .toolbar > * { flex:1 1 140px; }
-    /* tables become stacked cards */
+    .toggle { width:100%; } .toggle button { flex:1; padding:9px 6px; }
+    main { margin:16px auto 40px; padding:0 12px; }
+    #userView { margin-top:-16px; }
+    .hero { margin:0 -12px; padding:40px 20px 110px; border-radius:0 0 22px 22px; }
+    .hero h2 { font-size:36px; } .hero p.lead { font-size:16px; }
+    .countdown div { min-width:0; flex:1; } .countdown b { font-size:20px; }
+    .highlights { margin-top:-50px; gap:10px; } .hl { padding:14px; } .hl b { font-size:18px; }
+    .card { padding:18px; border-radius:16px; }
+    .section-title,.page-title h2 { font-size:24px; }
+    .grid2 { grid-template-columns:1fr; }
+    .stats { grid-template-columns:repeat(2,1fr); gap:8px; } .stat b { font-size:22px; }
+    .tabs { overflow-x:auto; width:100%; } .tabs button { white-space:nowrap; }
+    .scan-wrap { grid-template-columns:1fr; }
+    .agenda li { grid-template-columns:72px 1fr; }
     table.rsp thead { display:none; }
-    table.rsp tr { display:block; border:1px solid var(--line); border-radius:10px; margin-bottom:10px; padding:6px 10px; }
-    table.rsp td { display:flex; justify-content:space-between; gap:12px; border:0; padding:6px 0; text-align:right; }
+    table.rsp tr { display:block; border:1px solid var(--line); border-radius:12px; margin-bottom:10px; padding:6px 12px; }
+    table.rsp td { display:flex; justify-content:space-between; gap:12px; border:0; padding:7px 0; text-align:right; }
     table.rsp td::before { content:attr(data-l); font-size:12px; color:var(--mute); font-weight:600; text-align:left; }
-    .result { min-height:auto; }
-    .reader { min-height:220px; }
+    .result { min-height:auto; } .reader { min-height:240px; }
   }
-  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; } @media (max-width:560px){ .grid2{grid-template-columns:1fr;} }
 </style>
 </head>
 <body>
 <header>
-  <h1>🎟️ Annual Gala 2026</h1>
+  <a class="brand" href="#user" onclick="setView('user')">
+    <div class="logo">H</div>
+    <div><b>Horizon Summit</b><small>Dubai · 2027</small></div>
+  </a>
   <div class="toggle">
     <button id="tUser" class="on" onclick="setView('user')">User</button>
     <button id="tStaff" onclick="setView('staff')">Staff</button>
@@ -97,29 +190,93 @@
 <main>
   <!-- ================= USER VIEW ================= -->
   <section id="userView">
-    <div class="card">
-      <div class="hero">
-        <h2>Register for the Event</h2>
-        <p>Fill in your details. Once approved, your QR pass will be emailed to you.</p>
+    <div class="hero">
+      <div class="hero-inner">
+        <span class="eyebrow">✦ 18 – 19 February 2027 · Dubai</span>
+        <h2>Horizon Summit <em>Dubai 2027</em></h2>
+        <p class="lead">Two days of bold ideas, visionary speakers and high-value networking in the heart of Downtown Dubai, bringing together leaders in technology, business and innovation from across the region.</p>
+        <div class="facts">
+          <div class="fact">📅 18 – 19 Feb 2027</div>
+          <div class="fact">🕘 9:00 AM – 6:00 PM (GST)</div>
+          <div class="fact">📍 Grand Ballroom, Downtown Dubai</div>
+        </div>
+        <a class="cta" href="#register" onclick="event.preventDefault();document.getElementById('register').scrollIntoView({behavior:'smooth'})">Reserve your seat →</a>
+        <div class="countdown" id="countdown"></div>
       </div>
-      <form class="reg" id="regForm" novalidate>
-        <div><label>Full name *</label><input type="text" name="full_name" placeholder="Jane Doe" /><div class="err"></div></div>
-        <div class="grid2">
-          <div><label>Email *</label><input type="email" name="email" placeholder="jane@example.com" /><div class="err"></div></div>
-          <div><label>Phone *</label><input type="tel" name="phone" placeholder="+971 50 123 4567" /><div class="err"></div></div>
+      <svg class="skyline" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9cf8b" stop-opacity=".35"/><stop offset="1" stop-color="#e9cf8b" stop-opacity=".05"/></linearGradient></defs>
+        <path fill="url(#sk)" d="M0 150V118h40v-20h22v20h30V92h18v26h26v-36h16v36h28V70h14l6-10 6 10h14v48h30v-30h24v30h22V60h20v58h26v-44h18v44h30V96h22v22h28V50l10-8 10 8v68h24v-38h20v38h30v-56h16v56h26v-28h22v28h20V84h28v34h26v-60h14v60h24V30l4-22 3-8 3 8 4 22v88h22v-46h22v46h28v-32h18v32h26V64h20v54h24v-24h22v24h30V78h16v40h26v-60h22v60h28V96h18v22h24v-40h20v40h30v-26h22v26h24V88h18v30h30v-20h22v20h40v32z"/>
+      </svg>
+    </div>
+
+    <div class="highlights">
+      <div class="hl"><div class="ic">🎤</div><b>40+</b><span>Global speakers</span></div>
+      <div class="hl"><div class="ic">👥</div><b>1,500</b><span>Expected attendees</span></div>
+      <div class="hl"><div class="ic">🗓️</div><b>2 days</b><span>Keynotes & workshops</span></div>
+      <div class="hl"><div class="ic">🤝</div><b>20+</b><span>Networking sessions</span></div>
+    </div>
+
+    <div class="layout">
+      <div class="stack">
+        <div class="card">
+          <h3 class="section-title">About the summit</h3>
+          <p class="section-sub">Where vision meets the future.</p>
+          <p style="line-height:1.7;color:#3a4057;margin:0">Horizon Summit Dubai is an invitation-based gathering for founders, executives and innovators shaping what comes next. Expect inspiring keynotes, candid panel discussions on AI, sustainability and smart cities, hands-on workshops and an exclusive sunset networking evening overlooking the Dubai skyline.</p>
+          <div class="venue"><div class="ic">📍</div><div><b>Grand Ballroom, Downtown Dubai</b><div class="muted">Doors open 8:30 AM · Valet & metro access available</div></div></div>
         </div>
-        <div class="grid2">
-          <div><label>Company</label><input type="text" name="company" /><div class="err"></div></div>
-          <div><label>Designation</label><input type="text" name="designation" /><div class="err"></div></div>
+
+        <div class="card">
+          <h3 class="section-title">Agenda highlights</h3>
+          <p class="section-sub">Day 1 · Thursday, 18 February 2027</p>
+          <ul class="agenda">
+            <li><time>08:30 AM</time><div><b>Registration & QR check-in</b><span>Show your QR pass at the entrance</span></div></li>
+            <li><time>09:30 AM</time><div><b>Opening keynote</b><span>The next decade of innovation in the region</span></div></li>
+            <li><time>11:00 AM</time><div><b>Panel: AI & the future of business</b><span>Industry leaders in conversation</span></div></li>
+            <li><time>01:00 PM</time><div><b>Networking lunch</b><span>Curated meetups by industry</span></div></li>
+            <li><time>02:30 PM</time><div><b>Workshops & breakout sessions</b><span>Hands-on, limited seating</span></div></li>
+            <li><time>06:00 PM</time><div><b>Sunset networking evening</b><span>Skyline terrace reception</span></div></li>
+          </ul>
         </div>
-        <div><label style="font-weight:400"><input type="checkbox" name="consent" /> I agree that my details are stored for event registration.</label><div class="err"></div></div>
-        <button class="btn" type="submit">Submit Registration</button>
-      </form>
-      <div class="success" id="regDone" style="display:none">
-        <div class="tick">✅</div>
-        <h2>Thank you for registering!</h2>
-        <p class="muted">Your registration is under review. You'll receive your QR pass by email once approved.</p>
-        <button class="btn ghost" onclick="resetForm()">Register another person</button>
+
+        <div class="card">
+          <h3 class="section-title">Event rules & guidelines</h3>
+          <p class="section-sub">Please read before registering.</p>
+          <ol class="rules">
+            <li><span><b>Approval required.</b> All registrations are reviewed. Your QR pass is emailed only after approval.</span></li>
+            <li><span><b>One pass per person.</b> QR passes are personal and non-transferable. Do not share or screenshot them publicly.</span></li>
+            <li><span><b>Bring valid ID.</b> An Emirates ID or passport matching your registered name may be requested at entry.</span></li>
+            <li><span><b>Arrive early.</b> Please arrive at least 30 minutes before the first session to allow time for check-in.</span></li>
+            <li><span><b>Re-entry allowed.</b> You may leave and return using the same QR pass. Every entry is recorded.</span></li>
+            <li><span><b>Dress code.</b> Business formal or smart business attire.</span></li>
+            <li><span><b>Age policy.</b> Attendees must be 18 years or older.</span></li>
+            <li><span><b>Media consent.</b> The event will be photographed and filmed. By attending, you consent to appear in event media.</span></li>
+            <li><span><b>Conduct.</b> The organiser may refuse entry or remove anyone who breaches venue policies or UAE law.</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="card reg-card" id="register">
+        <h3 class="section-title">Register now</h3>
+        <p class="section-sub">Complimentary entry · Limited seats</p>
+        <div class="steps"><span>1 · Register</span><span>2 · Get approved</span><span>3 · Receive QR by email</span></div>
+        <form class="reg" id="regForm" novalidate>
+          <div><label>Full name *</label><input type="text" name="full_name" placeholder="e.g. Ahmed Al Mansoori" autocomplete="name" /><div class="err"></div></div>
+          <div><label>Email *</label><input type="email" name="email" placeholder="you@company.com" autocomplete="email" /><div class="err"></div></div>
+          <div><label>Mobile number *</label><input type="tel" name="phone" placeholder="+971 50 123 4567" autocomplete="tel" /><div class="err"></div></div>
+          <div class="grid2">
+            <div><label>Company</label><input type="text" name="company" placeholder="Company name" autocomplete="organization" /><div class="err"></div></div>
+            <div><label>Job title</label><input type="text" name="designation" placeholder="e.g. Director" autocomplete="organization-title" /><div class="err"></div></div>
+          </div>
+          <div><label class="check"><input type="checkbox" name="consent" /> I agree to the event rules and consent to my details being stored for registration and entry.</label><div class="err"></div></div>
+          <button class="btn gold" type="submit" style="padding:15px">Submit registration</button>
+        </form>
+        <div class="success" id="regDone" style="display:none">
+          <div class="tick">✓</div>
+          <h2>You're on the list!</h2>
+          <p class="muted">Thank you for registering for Horizon Summit Dubai 2027. Our team will review your request, and once approved your personal QR pass will be sent to your email.</p>
+          <button class="btn ghost" onclick="resetForm()">Register another person</button>
+        </div>
+        <p class="muted-note">🔒 Your information is used only for this event.</p>
       </div>
     </div>
   </section>
@@ -127,16 +284,18 @@
   <!-- ================= STAFF VIEW ================= -->
   <section id="staffView" style="display:none">
     <div id="staffLogin" class="card login">
-      <h2 style="margin-top:0">Staff check-in</h2>
+      <div class="logo">H</div>
+      <h2>Staff check-in</h2>
+      <p class="muted">Entrance team access: scan and verify QR passes.</p>
       <input type="password" id="spin" placeholder="Staff PIN" onkeydown="if(event.key==='Enter')staffLogin()" />
       <div class="err" id="spinErr"></div>
-      <button class="btn" style="width:100%" onclick="staffLogin()">Login</button>
+      <button class="btn" style="width:100%;margin-top:8px" onclick="staffLogin()">Sign in</button>
     </div>
     <div id="staffPanel" class="scanbox" style="display:none">
-      <div class="who"><b>📱 Entrance scanner</b><button class="btn sm ghost" onclick="staffLogout()">Logout</button></div>
+      <div class="page-title"><div><h2>Entrance scanner</h2><p>Horizon Summit · Main gate</p></div><button class="btn sm ghost" onclick="staffLogout()">Logout</button></div>
       <div class="card">
         <div id="sreader" class="reader"></div>
-        <button class="btn" id="sCamBtn" style="width:100%;margin-top:12px" onclick="toggleCam('sreader','sCamBtn',staffVerify)">Start camera</button>
+        <button class="btn gold" id="sCamBtn" style="width:100%;margin-top:12px" onclick="toggleCam('sreader','sCamBtn',staffVerify)">Start camera</button>
         <div class="toolbar" style="margin-top:12px"><input id="smanual" style="flex:1" placeholder="Or type QR code (EVT-...)" /><button class="btn ghost" onclick="staffVerify(smanual.value)">Verify</button></div>
       </div>
       <div class="result idle" id="sresult" style="margin-top:14px;min-height:120px">Scan an attendee's QR code.</div>
@@ -150,13 +309,16 @@
   <!-- ================= ADMIN VIEW ================= -->
   <section id="adminView" style="display:none">
     <div id="adminLogin" class="card login">
-      <h2 style="margin-top:0">Admin login</h2>
+      <div class="logo">H</div>
+      <h2>Admin console</h2>
+      <p class="muted">Manage registrations, approvals and check-ins.</p>
       <input type="password" id="pin" placeholder="Admin PIN" onkeydown="if(event.key==='Enter')login()" />
       <div class="err" id="pinErr"></div>
-      <button class="btn" style="width:100%" onclick="login()">Login</button>
+      <button class="btn" style="width:100%;margin-top:8px" onclick="login()">Sign in</button>
     </div>
 
     <div id="adminPanel" style="display:none">
+      <div class="page-title"><div><h2>Admin console</h2><p>Horizon Summit Dubai 2027 · 18 – 19 Feb</p></div></div>
       <div class="stats" id="stats"></div>
       <div class="tabs">
         <button data-tab="regs" class="on">Registrations</button>
@@ -209,6 +371,7 @@
     </div>
   </section>
 </main>
+<footer>© 2027 Horizon Summit Dubai · Demo application</footer>
 
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="card" id="modalBody"></div></div>
 <div class="toast" id="toast"></div>
@@ -395,6 +558,13 @@ async function verify(token){
   const [cls, html] = resultHtml(j); const el = $('#result'); el.className = cls; el.innerHTML = html;
   $('#manual').value=''; refresh();
 }
+function tick(){
+  const el = document.getElementById('countdown'); if (!el) return;
+  let d = Math.max(0, new Date('2027-02-18T09:00:00+04:00') - Date.now()) / 1000;
+  const parts = [['Days',86400],['Hours',3600],['Mins',60],['Secs',1]].map(([k,u])=>{ const v=Math.floor(d/u); d-=v*u; return `<div><b>${String(v).padStart(2,'0')}</b><span>${k}</span></div>`; });
+  el.innerHTML = parts.join('');
+}
+tick(); setInterval(tick, 1000);
 const fromHash = () => { const h=location.hash.slice(1); if (['staff','admin','user'].includes(h)) setView(h); };
 fromHash(); addEventListener('hashchange', fromHash);
 </script>

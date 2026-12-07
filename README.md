@@ -20,7 +20,7 @@ Default local PINs: admin `admin123`, staff `staff123`.
 |---|---|---|
 | `ADMIN_PIN` | Admin login PIN | `admin123` |
 | `STAFF_PIN` | Staff login PIN | `staff123` |
-| `EVENT_NAME` | Name used in emails | `Annual Gala 2026` |
+| `EVENT_NAME` | Name used in emails | `Horizon Summit Dubai 2027` |
 | `DB_PATH` | SQLite file location | `./event.db` |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` | Send real emails | not set → emails go to the admin **Email Outbox** |
 

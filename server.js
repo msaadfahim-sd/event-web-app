@@ -11,7 +11,7 @@ const path = require('path');
 const PORT = process.env.PORT || 3000;
 const ADMIN_PIN = process.env.ADMIN_PIN || 'admin123';
 const STAFF_PIN = process.env.STAFF_PIN || 'staff123';
-const EVENT_NAME = process.env.EVENT_NAME || 'Annual Gala 2026';
+const EVENT_NAME = process.env.EVENT_NAME || 'Horizon Summit Dubai 2027';
 
 // ---------- Database ----------
 const db = new DatabaseSync(process.env.DB_PATH || path.join(__dirname, 'event.db'));
@@ -62,13 +62,29 @@ async function sendQrEmail(reg) {
   const png = await QRCode.toBuffer(reg.token, { width: 320, margin: 2 });
   const subject = `Your QR pass for ${EVENT_NAME}`;
   const html = `
-  <div style="font-family:Arial,sans-serif;max-width:520px;margin:auto">
-    <h2>Hi ${esc(reg.full_name)},</h2>
-    <p>Your registration for <b>${EVENT_NAME}</b> has been approved 🎉</p>
-    <p>Here is your QR code. Please show it at the entrance.</p>
-    <p style="text-align:center"><img src="cid:qr" alt="QR" width="240"/></p>
-    <p>We're looking forward to seeing you at the event!</p>
-    <p>— The ${EVENT_NAME} Team</p>
+  <div style="background:#f6f3ee;padding:24px 12px;font-family:Arial,Helvetica,sans-serif;color:#141a2e">
+   <div style="max-width:520px;margin:auto;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e8e3da">
+    <div style="background:#0b1226;padding:28px 28px 24px;text-align:center">
+      <div style="color:#e9cf8b;font-size:11px;letter-spacing:3px;text-transform:uppercase">Your entry pass</div>
+      <div style="color:#ffffff;font-size:24px;font-weight:bold;margin-top:8px;font-family:Georgia,serif">${EVENT_NAME}</div>
+      <div style="color:#c9c9d6;font-size:13px;margin-top:6px">18 – 19 February 2027 · Grand Ballroom, Downtown Dubai</div>
+    </div>
+    <div style="padding:28px">
+      <p style="font-size:16px;margin:0 0 10px">Hi <b>${esc(reg.full_name)}</b>,</p>
+      <p style="line-height:1.6;margin:0 0 18px">Great news! Your registration has been <b style="color:#12805c">approved</b>. Below is your personal QR pass. Please show it at the entrance on the event day.</p>
+      <div style="text-align:center;padding:18px;border:2px dashed #c9a24a;border-radius:14px">
+        <img src="cid:qr" alt="Your QR pass" width="220" style="display:block;margin:auto"/>
+        <div style="font-size:12px;color:#6b7086;margin-top:8px">${esc(reg.full_name)}</div>
+      </div>
+      <table style="width:100%;margin:20px 0;font-size:14px;border-collapse:collapse">
+        <tr><td style="padding:6px 0;color:#6b7086">Date</td><td style="text-align:right"><b>18 – 19 Feb 2027</b></td></tr>
+        <tr><td style="padding:6px 0;color:#6b7086">Doors open</td><td style="text-align:right"><b>8:30 AM (GST)</b></td></tr>
+        <tr><td style="padding:6px 0;color:#6b7086">Venue</td><td style="text-align:right"><b>Grand Ballroom, Downtown Dubai</b></td></tr>
+      </table>
+      <p style="font-size:13px;color:#6b7086;line-height:1.6;margin:0">Please bring your Emirates ID or passport. This pass is personal and non-transferable, and you can re-enter with the same QR.</p>
+      <p style="margin:22px 0 0">We look forward to seeing you in Dubai!<br/><b>The Horizon Summit Team</b></p>
+    </div>
+   </div>
   </div>`;
   let delivered = 0, info = 'Demo mode: SMTP not configured, stored in outbox';
   if (transporter) {
